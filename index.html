@@ -18,6 +18,11 @@
         * {
             font-family: "Inter", sans-serif;
         }
+
+        .active {
+            background-color: green;
+            color: white;
+        }
     </style>
     <!-- tailwind and daisyui -->
     <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
@@ -91,7 +96,7 @@
 
 
                     <div id="button-container" class="space-y-3 sticky top-8">
-                        <button id="all-trees" class="btn btn-outline btn-success w-full">All Trees</button>
+                        <button id="all-trees" class="btn btn-success active w-full">All Trees</button>
                         <div id="other-button-container" class="space-y-3">
 
                         </div>
@@ -116,11 +121,31 @@
 
                 </div>
             </div>
+
+
+
+
         </section>
+
+        <!-- modal -->
+        <dialog id="trees_modal" class="modal modal-bottom sm:modal-middle">
+            <div class="modal-box bg-green-100">
+                <div id="details-container" class="space-y-5 ">
+                </div>
+                <div class="modal-action">
+                    <form method="dialog">
+                        <button class="btn">Close</button>
+                    </form>
+                </div>
+
+            </div>
+        </dialog>
+
     </main>
 
     <!-- js -->
     <script src="./script/script.js"></script>
+
 </body>
 
 </html>

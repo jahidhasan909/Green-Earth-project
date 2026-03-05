@@ -2,29 +2,43 @@
 
 const loadCategories = async () => {
     const url = "https://openapi.programming-hero.com/api/categories";
-    const res = await fetch(url);
-    const allCategories = await res.json();
-    categoriesDisplay(allCategories.categories);
+    fetch(url).then(res => res.json())
+        .then(allCategories => {
+            categoriesDisplay(allCategories.categories);
+        })
 }
 
+
 const categoriesDisplay = (allCate) => {
-    const container = document.getElementById('other-button-container');
-    const containerFull = document.getElementById('all-trees-container');
-
-
 
     allCate.forEach(allCates => {
+        const container = document.getElementById('other-button-container');
+        const containerFull = document.getElementById('all-trees-container');
+
         const button = document.createElement('button');
         button.className = "btn btn-outline btn-success w-full";
         button.innerText = `${allCates.category_name}`;
         container.appendChild(button);
+
         button.onclick = () => {
+            const treesButton = document.getElementById('all-trees');
+            treesButton.classList.remove('active');
+            treesButton.classList.add('btn-outline');
+            const allButton = container.querySelectorAll('button');
+            allButton.forEach(btn => {
+                btn.classList.remove('active');
+                btn.classList.add('btn-outline');
+            });
+
+
             treesLoad(allCates.id)
             containerFull.classList.add('hidden');
-        };
 
+            button.classList.add('active');
+            button.classList.remove('btn-outline');
+        }
 
-    });
+    })
 }
 
 const treesLoad = async (id) => {
@@ -47,20 +61,19 @@ const loadCategoriesTrees = (cateTree) => {
                         </figure>
                         <div class="px-2 space-y-3">
                             <h2 class=" font-bold mt-2">${tress.name}</h2>
-                            <p class="line-clamp-2 truncate hover:cursor-pointer hover:text-green-500">${tress.description}</p>
+                            <p onclick="detailsLoad('${tress.id}')" class="line-clamp-2 truncate hover:cursor-pointer hover:text-green-500">${tress.description}</p>
                             <div class="flex justify-between">
                                 <div class="badge badge-outline badge-success p-1">${tress.category}</div>
-                                <div class="font-semibold">$${tress.price}</div>
+                                <div class="font-semibold">৳${tress.price}</div>
                             </div>
                             <button class="btn btn-success w-full">Add To Cart</button>
                         </div>
                     </div>
         `;
         container.appendChild(div);
+
     })
 }
-
-
 
 const loadAllTrees = async () => {
     const url = "https://openapi.programming-hero.com/api/plants";
@@ -81,10 +94,10 @@ const displayAllTrees = (tree) => {
                         </figure>
                         <div class="px-2 space-y-3">
                             <h2 class=" font-bold mt-2">${trees.name}</h2>
-                            <p class="line-clamp-2 truncate hover:cursor-pointer hover:text-green-500">${trees.description}</p>
+                            <p onclick="detailsLoad('${trees.id}')" class="line-clamp-2 truncate hover:cursor-pointer hover:text-green-500">${trees.description}</p>
                             <div class="flex justify-between">
                                 <div class="badge badge-outline badge-success p-1">${trees.category}</div>
-                                <div class="font-semibold">$${trees.price}</div>
+                                <div class="font-semibold">৳${trees.price}</div>
                             </div>
                             <button class="btn btn-success w-full">Add To Cart</button>
                         </div>
@@ -96,7 +109,46 @@ const displayAllTrees = (tree) => {
 document.getElementById("all-trees").addEventListener('click', () => {
     const container = document.getElementById('all-trees-container');
     container.classList.remove('hidden');
+
+    const allTress = document.getElementById('all-trees');
+    allTress.classList.add('active');
+
+    const containerOtherBtn = document.getElementById('other-button-container');
+    const allButton = containerOtherBtn.querySelectorAll('button');
+    allButton.forEach(btn => {
+        btn.classList.remove('active');
+        btn.classList.add('btn-outline');
+    });
+    button.classList.add('active');
+    button.classList.remove('btn-outline');
+
+
 })
+
+const detailsLoad = async (id) => {
+    const url = `https://openapi.programming-hero.com/api/plant/${id}`;
+    const res = await fetch(url);
+    const detail = await res.json();
+    displayDetails(detail.plants);
+
+}
+
+const displayDetails = (details) => {
+    const container = document.getElementById('details-container');
+    container.innerHTML = `
+    <h3 class="text-lg font-bold">${details.name}</h3>
+                <img class="w-full h-40 object-cover" src="${details.image}" alt="">
+                <h6 class="font-bold">Categories:<div class="badge badge-dash badge-success">${details.category}</div>
+                </h6>
+                <p class="py-4 text-neutral/50">${details.description}</p>
+                <h3 class="font-bold">৳${details.price}</h3>
+  `;
+
+    document.getElementById('trees_modal').showModal();
+}
+
+
+
 loadAllTrees();
 
 loadCategories();
