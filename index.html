@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- title and logo -->
+    <title>Green | Earth</title>
+    <link rel="shortcut icon" href="./assets/hero-leaf1.png" type="image/x-icon">
+    <!-- google font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            font-family: "Inter", sans-serif;
+        }
+    </style>
+    <!-- tailwind and daisyui -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-green-50">
+    <header>
+        <div class="navbar bg-green-800 shadow-sm text-white px-10">
+            <div class="navbar-start">
+                <div class="dropdown">
+                    <div tabindex="0" role="button" class="btn btn-ghost lg:hidden">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h8m-8 6h16" />
+                        </svg>
+                    </div>
+                    <ul tabindex="-1"
+                        class="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
+
+                        <li><a class="text-black" href="">About</a></li>
+                        <li><a class="text-black" href="">Gallery</a></li>
+                        <li><a class="text-black" href="">Plant a Tree</a></li>
+
+
+                    </ul>
+                </div>
+                <div class="text-[1.20rem] font-bold">Green Earth</div>
+            </div>
+            <div class="navbar-center hidden lg:flex">
+                <ul class="menu menu-horizontal px-1">
+                    <li><a href="">About</a></li>
+                    <li><a href="">Gallery</a></li>
+                    <li><a href="">Plant a Tree</a></li>
+                </ul>
+            </div>
+            <div class="navbar-end">
+                <a class="btn rounded-2xl bg-yellow-500 text-green-800">Plant a Tree</a>
+            </div>
+        </div>
+    </header>
+    <section class="hero-banner bg-green-100">
+        <section class=" grid grid-cols-4 text-center items-center w-11/12 mx-auto ">
+            <div class="col-span-1">
+                <img src="./assets/hero-leaf1.png" alt="">
+            </div>
+            <div class="col-span-2 space-y-3">
+                <h1 class="text-5xl font-bold">Plant a Tree, Grow a Future</h1>
+                <p class="text-[0.80rem] text-neutral/50">Join our mission to plant 1 million trees and make the Earth
+                    greener for future <br>
+                    generations.</p>
+                <button class="btn bg-yellow-400 text-green-800 rounded-2xl">Get Involved</button>
+            </div>
+            <div class="col-span-1">
+                <img src="./assets/hero-leaf2.png" alt="">
+            </div>
+        </section>
+    </section>
+
+    <main>
+        <section class="mt-17">
+            <h1 class="text-center text-4xl font-semibold">Choose Your Trees</h1>
+
+            <!-- all container -->
+            <div class="grid grid-cols-4 container mx-auto mt-8 gap-4">
+
+                <!-- all-button-container -->
+                <div id="" class="col-span-1 p-4 ">
+                    <h1 class="text-left mb-5 font-semibold text-[1.50rem]">Categories</h1>
+
+
+                    <div id="button-container" class="space-y-3 sticky top-8">
+                        <button id="all-trees" class="btn btn-outline btn-success w-full">All Trees</button>
+                        <div id="other-button-container" class="space-y-3">
+
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- all card container -->
+                <div id="card-container" class="col-span-2">
+
+                    <div id="all-trees-container" class="grid grid-cols-3  gap-4">
+                    </div>
+                    <div id="cateWays-container" class="grid grid-cols-3  gap-4">
+                    </div>
+
+                </div>
+
+
+                <!-- sumOf container -->
+                <div id="sumOf-container" class="col-span-1 bg-red-300">
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- js -->
+    <script src="./script/script.js"></script>
+</body>
+
+</html>
