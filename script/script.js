@@ -66,7 +66,7 @@ const loadCategoriesTrees = (cateTree) => {
                                 <div class="badge badge-outline badge-success p-1">${tress.category}</div>
                                 <div class="font-semibold">৳${tress.price}</div>
                             </div>
-                            <button class="btn btn-success w-full">Add To Cart</button>
+                            <button onclick="addToCart('${tress.id}','${tress.name}',${tress.price})" class="btn btn-success w-full">Add To Cart</button>
                         </div>
                     </div>
         `;
@@ -99,7 +99,7 @@ const displayAllTrees = (tree) => {
                                 <div class="badge badge-outline badge-success p-1">${trees.category}</div>
                                 <div class="font-semibold">৳${trees.price}</div>
                             </div>
-                            <button class="btn btn-success w-full">Add To Cart</button>
+                            <button onclick="addToCart('${trees.id}','${trees.name}',${trees.price})" class="btn btn-success w-full">Add To Cart</button>
                         </div>
                     </div>
         `;
@@ -147,6 +147,63 @@ const displayDetails = (details) => {
     document.getElementById('trees_modal').showModal();
 }
 
+
+
+let cart = [];
+let totalAmount = 0;
+
+const addToCart = (id, name, price) => {
+    const exiting = cart.find(item => item.id === id);
+
+    if (exiting) {
+        exiting.quantity += 1
+    } else {
+        cart.push(
+            {
+                id: id,
+                name: name,
+                price: price,
+                quantity: 1
+            }
+        )
+    }
+    totalAmount += price;
+    displayCart();
+}
+
+const displayCart = () => {
+    const cartContainer = document.getElementById('sumOf-container');
+    cartContainer.innerHTML = '';
+
+    cart.forEach(item => {
+        const div = document.createElement('div');
+
+        div.innerHTML = `
+         <div class="p-7 bg-base-200 rounded-md">
+                            <div class="flex justify-between ">
+                                <div>
+                                    <h2 class="text-[1.10rem] font-bold">${item.name}</h2>
+                                    <p class=""><span>৳${item.price}</span> x <span>${item.quantity}</span></p>
+                                </div>
+                                <button onclick="removeCart('${item.id}')" class="btn rounded-3xl bg-green-100">X</button>
+                            </div>
+                            <h2 class="text-right text-[1.10rem] font-bold">৳${item.price * item.quantity}</h2>
+                        </div>
+        `;
+        cartContainer.appendChild(div);
+    })
+    document.getElementById('total').innerText = `৳${totalAmount}`;
+}
+
+const removeCart = (id) => {
+    const item = cart.find(pro => pro.id === id);
+
+    totalAmount -= item.price * item.quantity;
+
+    cart = cart.filter(pro => pro.id !== id);
+
+    displayCart();
+}
 
 
 loadAllTrees();
